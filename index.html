@@ -75,33 +75,49 @@
                 </div>
             </div>
 
-            <div class="hero-visual reveal">
+            <div class="hero-visual reveal" id="audioVisualizer">
                 <div class="visual-top">
                     <span data-i18n="visualLabel">EXPERIMENTO AUDIOVISUAL / 001</span>
-                    <span>● REC</span>
+                    <span class="live-status" id="liveStatus">● STANDBY</span>
                 </div>
 
                 <div class="visual-center">
-                    <div class="sound-circle">
-                        <div class="circle-inner"></div>
+                    <div class="sound-circle" id="soundCircle">
+                        <div class="circle-inner" id="circleInner"></div>
                         <div class="circle-ring ring-one"></div>
                         <div class="circle-ring ring-two"></div>
                         <div class="circle-ring ring-three"></div>
                     </div>
 
-                    <div class="waveform" aria-label="Animación de ondas de sonido">
-                        <span></span><span></span><span></span><span></span>
-                        <span></span><span></span><span></span><span></span>
-                        <span></span><span></span><span></span><span></span>
-                        <span></span><span></span><span></span><span></span>
-                        <span></span><span></span><span></span><span></span>
-                        <span></span><span></span><span></span><span></span>
+                    <canvas id="audioCanvas" aria-label="Visualizador de frecuencias de audio"></canvas>
+                </div>
+
+                <div class="audio-player">
+                    <div class="track-details">
+                        <span class="track-name">BRAZILIAN GOF</span>
+                        <span class="track-meta">RAYITOS7VN / 105 BPM</span>
+                    </div>
+                    <div class="player-controls">
+                        <button id="playButton" class="play-button" type="button" aria-label="Reproducir beat">▶</button>
+                        <div class="track-progress">
+                            <input id="seekBar" type="range" min="0" max="100" value="0" aria-label="Progreso de la canción">
+                            <div class="time-row">
+                                <span id="currentTime">0:00</span>
+                                <span id="duration">0:00</span>
+                            </div>
+                        </div>
+                        <button id="muteButton" class="mute-button" type="button" aria-label="Silenciar audio">VOL</button>
                     </div>
                 </div>
 
+                <audio id="portfolioAudio" preload="metadata">
+                    <source src="assets/audio/BRAZILIAN GOF 105BPM.mp3" type="audio/mpeg">
+                    Tu navegador no puede reproducir este audio.
+                </audio>
+
                 <div class="visual-bottom">
-                    <span>FRECUENCIA CREATIVA</span>
-                    <span>00:01 — ∞</span>
+                    <span data-i18n="visualFooter">FRECUENCIA CREATIVA</span>
+                    <span id="visualClock">00:00 — 03:03</span>
                 </div>
             </div>
 
