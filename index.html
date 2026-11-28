@@ -2,473 +2,467 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio personal de Ryan Tavárez. Multimedia, música, tecnología y creatividad digital.">
+    <title>Ryan Tavárez | Portafolio</title>
 
-  <title>Ryan Tavárez | Portafolio creativo</title>
-  <meta name="description" content="Portafolio personal de Ryan Tavárez. Música, multimedia y creatividad digital.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <div class="barra-progreso" id="barraProgreso"></div>
-  <div class="fondo-ruido"></div>
+    <div class="noise"></div>
 
-  <header class="encabezado">
-    <a href="#inicio" class="nombre-header">RYAN TAVÁREZ <span>/ PORTAFOLIO</span></a>
+    <header class="header" id="inicio">
+        <nav class="navbar">
+            <a href="#inicio" class="brand">RYAN TAVÁREZ<span>.</span></a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
-      <span></span>
-      <span></span>
-    </button>
-
-    <nav class="navegacion" id="navegacion">
-      <a href="#sobre-mi">SOBRE MÍ</a>
-      <a href="#creatividad">CREATIVIDAD</a>
-      <a href="#proyectos">PROYECTOS</a>
-      <a href="#contacto" class="nav-contacto">CONTACTO <span>↗</span></a>
-    </nav>
-  </header>
-
-  <main>
-
-    <!-- INICIO -->
-    <section class="hero seccion" id="inicio">
-
-      <div class="hero-contenido">
-        <p class="etiqueta revelar">
-          <span class="punto"></span>
-          MULTIMEDIA / MÚSICA / TECNOLOGÍA
-        </p>
-
-        <h1 class="hero-titulo revelar">
-          EL SONIDO
-          <span class="texto-contorno">SE UNE</span>
-          <span class="texto-amarillo">A LO VISUAL.</span>
-        </h1>
-
-        <p class="hero-descripcion revelar">
-          Soy Ryan, estudiante bilingüe de República Dominicana.
-          Exploro la conexión entre la música, la multimedia y
-          la creatividad digital.
-        </p>
-
-        <a href="#proyectos" class="boton-principal revelar">
-          EXPLORAR MI TRABAJO <span>↘</span>
-        </a>
-      </div>
-
-      <div class="hero-visual revelar">
-        <div class="visual-marco">
-
-          <div class="visual-superior">
-            <span>EXPERIMENTO AUDIOVISUAL</span>
-            <span>001</span>
-          </div>
-
-          <div class="onda-audio" id="ondaAudio" aria-label="Visualización de audio animada">
-            <!-- Las barras se generan con JavaScript -->
-          </div>
-
-          <div class="visual-centro">
-            <span class="visual-circulo">R</span>
-            <p>FRECUENCIA<br>CREATIVA</p>
-          </div>
-
-          <div class="visual-inferior">
-            <span>SONIDO EN MOVIMIENTO</span>
-            <span>00:01 — ∞</span>
-          </div>
-
-        </div>
-
-        <div class="visual-nota">UNA IDEA EN CONSTANTE EVOLUCIÓN</div>
-      </div>
-
-      <div class="hero-indicador">
-        <span>DESPLÁZATE PARA EXPLORAR</span>
-        <span class="indicador-linea"></span>
-      </div>
-
-    </section>
-
-    <!-- SOBRE MÍ -->
-    <section class="seccion sobre-mi" id="sobre-mi">
-
-      <div class="seccion-cabecera revelar">
-        <span class="numero-seccion">01 / SOBRE MÍ</span>
-        <span class="seccion-mini">UN POCO DE CONTEXTO</span>
-      </div>
-
-      <div class="sobre-mi-grid">
-
-        <div class="sobre-mi-titulo revelar">
-          <h2>
-            UNA MENTE<br>
-            <span class="texto-amarillo">CREATIVA</span><br>
-            EN DESARROLLO.
-          </h2>
-        </div>
-
-        <div class="sobre-mi-texto revelar">
-          <p class="texto-grande">
-            Me interesa crear cosas que conecten el sonido,
-            las imágenes y la tecnología.
-          </p>
-
-          <p>
-            Actualmente curso 6to de secundaria y mi objetivo
-            es estudiar Multimedia en ITLA. Quiero seguir
-            aprendiendo sobre producción audiovisual, diseño
-            digital y herramientas creativas.
-          </p>
-
-          <p>
-            Para mí, la música y lo visual son dos formas
-            distintas de comunicar una misma sensación.
-          </p>
-
-          <div class="datos-personales">
-            <div>
-              <span>EDUCACIÓN</span>
-              <strong>6to de secundaria</strong>
+            <div class="nav-links" id="navLinks">
+                <a href="#sobre-mi" data-i18n="navAbout">Sobre mí</a>
+                <a href="#creatividad" data-i18n="navCreative">Creatividad</a>
+                <a href="#proyectos" data-i18n="navProjects">Proyectos</a>
+                <a href="#certificaciones" data-i18n="navCertificates">Certificaciones</a>
+                <a href="#contacto" data-i18n="navContact">Contacto</a>
             </div>
 
-            <div>
-              <span>OBJETIVO</span>
-              <strong>Multimedia / ITLA</strong>
+            <div class="nav-actions">
+                <button class="language-btn" id="languageBtn" aria-label="Cambiar idioma">
+                    EN
+                </button>
+
+                <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero section-padding">
+            <div class="hero-content reveal">
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    <span data-i18n="heroEyebrow">MULTIMEDIA / MÚSICA / TECNOLOGÍA</span>
+                </div>
+
+                <h1>
+                    <span data-i18n="heroLine1">EL SONIDO</span>
+                    <span class="outline-text" data-i18n="heroLine2">SE UNE</span>
+                    <span class="yellow-text" data-i18n="heroLine3">A LO VISUAL.</span>
+                </h1>
+
+                <p class="hero-description" data-i18n="heroDescription">
+                    Soy Ryan, estudiante bilingüe de República Dominicana.
+                    Exploro la conexión entre la música, la multimedia y la creatividad digital.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#proyectos" class="primary-btn">
+                        <span data-i18n="heroButton">EXPLORAR MI TRABAJO</span>
+                        <span>↗</span>
+                    </a>
+
+                    <a href="#sobre-mi" class="text-link" data-i18n="heroMore">
+                        CONOCER MÁS ↓
+                    </a>
+                </div>
             </div>
 
-            <div>
-              <span>UBICACIÓN</span>
-              <strong>Santo Domingo, RD</strong>
-            </div>
-          </div>
-        </div>
+            <div class="hero-visual reveal">
+                <div class="visual-top">
+                    <span data-i18n="visualLabel">EXPERIMENTO AUDIOVISUAL / 001</span>
+                    <span>● REC</span>
+                </div>
 
-      </div>
-    </section>
+                <div class="visual-center">
+                    <div class="sound-circle">
+                        <div class="circle-inner"></div>
+                        <div class="circle-ring ring-one"></div>
+                        <div class="circle-ring ring-two"></div>
+                        <div class="circle-ring ring-three"></div>
+                    </div>
 
-    <!-- CREATIVIDAD -->
-    <section class="seccion creatividad" id="creatividad">
+                    <div class="waveform" aria-label="Animación de ondas de sonido">
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
 
-      <div class="seccion-cabecera revelar">
-        <span class="numero-seccion">02 / CREATIVIDAD</span>
-        <span class="seccion-mini">LO QUE ME MUEVE</span>
-      </div>
-
-      <div class="creatividad-intro revelar">
-        <h2>IDEAS QUE TOMAN<br><span class="texto-amarillo">DIFERENTES FORMAS.</span></h2>
-        <p>Explorando distintas maneras de crear, aprender y expresarme.</p>
-      </div>
-
-      <div class="tarjetas-creativas">
-
-        <article class="tarjeta-creativa revelar" data-tilt>
-          <div class="tarjeta-numero">01</div>
-          <div class="tarjeta-icono icono-sonido">
-            <span></span><span></span><span></span><span></span><span></span>
-          </div>
-
-          <h3>MÚSICA</h3>
-          <p>
-            Composición, producción, exploración sonora
-            y desarrollo de ideas musicales.
-          </p>
-
-          <div class="tarjeta-pie">
-            <span>SONIDO / AUDIO</span>
-            <span class="tarjeta-flecha">↗</span>
-          </div>
-        </article>
-
-        <article class="tarjeta-creativa revelar" data-tilt>
-          <div class="tarjeta-numero">02</div>
-          <div class="tarjeta-icono icono-visual">
-            <div class="visual-cuadro"></div>
-            <div class="visual-cuadro visual-cuadro-2"></div>
-          </div>
-
-          <h3>MULTIMEDIA</h3>
-          <p>
-            Creación audiovisual, contenido digital
-            y narrativa visual.
-          </p>
-
-          <div class="tarjeta-pie">
-            <span>VISUAL / MOVIMIENTO</span>
-            <span class="tarjeta-flecha">↗</span>
-          </div>
-        </article>
-
-        <article class="tarjeta-creativa revelar" data-tilt>
-          <div class="tarjeta-numero">03</div>
-          <div class="tarjeta-icono icono-tecnologia">
-            <span>&lt;/&gt;</span>
-          </div>
-
-          <h3>TECNOLOGÍA</h3>
-          <p>
-            Desarrollo web y herramientas digitales
-            para dar forma a ideas creativas.
-          </p>
-
-          <div class="tarjeta-pie">
-            <span>DIGITAL / WEB</span>
-            <span class="tarjeta-flecha">↗</span>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- PROYECTOS -->
-    <section class="seccion proyectos" id="proyectos">
-
-      <div class="seccion-cabecera revelar">
-        <span class="numero-seccion">03 / PROYECTOS</span>
-        <span class="seccion-mini">IDEAS EN CONSTRUCCIÓN</span>
-      </div>
-
-      <div class="proyectos-intro revelar">
-        <h2>TRABAJO EN<br><span class="texto-amarillo">PROGRESO.</span></h2>
-        <p>Una selección de proyectos personales y experimentos creativos.</p>
-      </div>
-
-      <div class="lista-proyectos">
-
-        <article class="proyecto revelar">
-          <div class="proyecto-arte proyecto-arte-musica">
-            <div class="proyecto-arte-texto">
-              <span>PROYECTO MUSICAL</span>
-              <strong>rayitos<br>7vn</strong>
-            </div>
-            <div class="proyecto-arte-circulo"></div>
-            <div class="proyecto-arte-lineas"></div>
-          </div>
-
-          <div class="proyecto-info">
-            <div class="proyecto-titulo">
-              <span class="proyecto-numero">01</span>
-              <h3>rayitos7vn</h3>
+                <div class="visual-bottom">
+                    <span>FRECUENCIA CREATIVA</span>
+                    <span>00:01 — ∞</span>
+                </div>
             </div>
 
-            <p>
-              Proyecto musical personal enfocado en composición,
-              producción y experimentación sonora.
-            </p>
+            <div class="hero-index">01 / 05</div>
+        </section>
 
-            <div class="etiquetas-proyecto">
-              <span>FL STUDIO</span>
-              <span>COMPOSICIÓN</span>
-              <span>PRODUCCIÓN</span>
+        <!-- SOBRE MÍ -->
+        <section class="about section-padding" id="sobre-mi">
+            <div class="section-heading reveal">
+                <span class="section-number">01 — <span data-i18n="aboutNumber">SOBRE MÍ</span></span>
+                <h2 data-i18n="aboutTitle">UNA MENTE CREATIVA<br>EN DESARROLLO.</h2>
             </div>
 
-            <span class="proyecto-estado">EN DESARROLLO ↗</span>
-          </div>
-        </article>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p class="large-text" data-i18n="aboutLead">
+                        Me interesa crear, experimentar y aprender cosas que conecten
+                        la tecnología con las ideas.
+                    </p>
 
-        <article class="proyecto revelar">
-          <div class="proyecto-arte proyecto-arte-web">
-            <div class="web-ventana">
-              <div class="web-ventana-top">
-                <i></i><i></i><i></i>
-              </div>
-              <div class="web-ventana-contenido">
-                <span>RYAN TAVÁREZ</span>
-                <strong>PORTAFOLIO<br>CREATIVO.</strong>
-                <div class="web-ventana-barra"></div>
-              </div>
+                    <p data-i18n="aboutParagraph">
+                        Actualmente curso 6to de secundaria y mi objetivo es estudiar
+                        Multimedia en el ITLA. Me interesa explorar la producción audiovisual,
+                        el diseño digital, la composición musical y las tecnologías creativas.
+                    </p>
+
+                    <p data-i18n="aboutParagraph2">
+                        Para mí, la música y lo visual son dos formas diferentes de
+                        comunicar una misma sensación.
+                    </p>
+                </div>
+
+                <div class="about-details reveal">
+                    <div class="detail-row">
+                        <span data-i18n="detailEducation">EDUCACIÓN</span>
+                        <strong data-i18n="detailEducationValue">6to de secundaria</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span data-i18n="detailGoal">OBJETIVO</span>
+                        <strong>Multimedia / ITLA</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span data-i18n="detailLocation">UBICACIÓN</span>
+                        <strong>Santo Domingo, RD</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span data-i18n="detailLanguages">IDIOMAS</span>
+                        <strong data-i18n="detailLanguagesValue">Español / Inglés</strong>
+                    </div>
+                </div>
             </div>
-          </div>
+        </section>
 
-          <div class="proyecto-info">
-            <div class="proyecto-titulo">
-              <span class="proyecto-numero">02</span>
-              <h3>Portafolio personal</h3>
+        <!-- CREATIVIDAD -->
+        <section class="creative section-padding" id="creatividad">
+            <div class="section-heading reveal">
+                <span class="section-number">02 — <span data-i18n="creativeNumber">ÁREAS DE INTERÉS</span></span>
+                <h2 data-i18n="creativeTitle">LO QUE ME<br>MUEVE.</h2>
             </div>
 
-            <p>
-              Sitio web para presentar mis intereses,
-              proyectos, aprendizaje y certificaciones.
-            </p>
+            <div class="creative-grid">
 
-            <div class="etiquetas-proyecto">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JAVASCRIPT</span>
+                <article class="creative-card reveal" data-tilt>
+                    <div class="card-top">
+                        <span>01</span>
+                        <span class="card-icon">♫</span>
+                    </div>
+                    <h3 data-i18n="musicTitle">MÚSICA</h3>
+                    <p data-i18n="musicDescription">
+                        Composición, producción, exploración sonora e ideas musicales.
+                    </p>
+                    <span class="card-tag">SONIDO / AUDIO</span>
+                </article>
+
+                <article class="creative-card reveal" data-tilt>
+                    <div class="card-top">
+                        <span>02</span>
+                        <span class="card-icon">▧</span>
+                    </div>
+                    <h3 data-i18n="multimediaTitle">MULTIMEDIA</h3>
+                    <p data-i18n="multimediaDescription">
+                        Creación audiovisual, contenido digital y narrativa visual.
+                    </p>
+                    <span class="card-tag">VISUAL / MOVIMIENTO</span>
+                </article>
+
+                <article class="creative-card reveal" data-tilt>
+                    <div class="card-top">
+                        <span>03</span>
+                        <span class="card-icon">⌘</span>
+                    </div>
+                    <h3 data-i18n="technologyTitle">TECNOLOGÍA</h3>
+                    <p data-i18n="technologyDescription">
+                        Desarrollo web y herramientas digitales para materializar ideas.
+                    </p>
+                    <span class="card-tag">DIGITAL / WEB</span>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- PROYECTOS -->
+        <section class="projects section-padding" id="proyectos">
+            <div class="section-heading reveal">
+                <span class="section-number">03 — <span data-i18n="projectsNumber">PROYECTOS</span></span>
+                <h2 data-i18n="projectsTitle">IDEAS EN<br>MOVIMIENTO.</h2>
             </div>
 
-            <span class="proyecto-estado">EN DESARROLLO ↗</span>
-          </div>
-        </article>
+            <div class="project-filters reveal">
+                <button class="filter-btn active" data-filter="all" data-i18n="filterAll">TODOS</button>
+                <button class="filter-btn" data-filter="music" data-i18n="filterMusic">MÚSICA</button>
+                <button class="filter-btn" data-filter="web" data-i18n="filterWeb">WEB</button>
+            </div>
 
-      </div>
-    </section>
+            <div class="projects-grid">
 
-    <!-- HABILIDADES -->
-    <section class="seccion habilidades" id="habilidades">
+                <article class="project-card reveal" data-category="music" data-tilt>
+                    <div class="project-art music-art">
+                        <div class="art-label">RAYITOS7VN / 001</div>
+                        <div class="art-center">R7</div>
+                        <div class="art-caption">SOUND IN PROGRESS</div>
+                    </div>
 
-      <div class="seccion-cabecera revelar">
-        <span class="numero-seccion">04 / HABILIDADES</span>
-        <span class="seccion-mini">APRENDIENDO Y CRECIENDO</span>
-      </div>
+                    <div class="project-info">
+                        <div>
+                            <span class="project-type" data-i18n="projectMusicType">PROYECTO MUSICAL</span>
+                            <h3>rayitos7vn</h3>
+                        </div>
+                        <span class="project-arrow">↗</span>
+                    </div>
 
-      <div class="habilidades-grid">
+                    <p data-i18n="projectMusicDescription">
+                        Proyecto personal enfocado en composición, producción
+                        y experimentación sonora.
+                    </p>
 
-        <div class="habilidad-columna revelar">
-          <span class="habilidad-label">01 — CREATIVAS</span>
-          <ul>
-            <li>Creatividad</li>
-            <li>Composición musical</li>
-            <li>Producción musical</li>
-            <li>Exploración sonora</li>
-          </ul>
-        </div>
+                    <div class="project-tags">
+                        <span>FL STUDIO</span>
+                        <span data-i18n="tagComposition">COMPOSICIÓN</span>
+                        <span data-i18n="tagProduction">PRODUCCIÓN</span>
+                    </div>
+                </article>
 
-        <div class="habilidad-columna revelar">
-          <span class="habilidad-label">02 — TÉCNICAS</span>
-          <ul>
-            <li>HTML / CSS</li>
-            <li>JavaScript</li>
-            <li>Git / GitHub</li>
-            <li>Ofimática</li>
-          </ul>
-        </div>
+                <article class="project-card reveal" data-category="web" data-tilt>
+                    <div class="project-art web-art">
+                        <div class="web-window">
+                            <div class="window-dots">● ● ●</div>
+                            <div class="window-lines">
+                                <span></span><span></span><span></span>
+                                <span></span><span></span>
+                            </div>
+                            <div class="window-symbol">&lt;/&gt;</div>
+                        </div>
+                        <div class="art-label">DIGITAL SPACE / 002</div>
+                    </div>
 
-        <div class="habilidad-columna revelar">
-          <span class="habilidad-label">03 — HERRAMIENTAS</span>
-          <ul>
-            <li>FL Studio</li>
-            <li>Visual Studio Code</li>
-            <li>GitHub</li>
-            <li>Vercel</li>
-          </ul>
-        </div>
+                    <div class="project-info">
+                        <div>
+                            <span class="project-type" data-i18n="projectWebType">DESARROLLO WEB</span>
+                            <h3 data-i18n="projectWebTitle">Portafolio personal</h3>
+                        </div>
+                        <span class="project-arrow">↗</span>
+                    </div>
 
-      </div>
-    </section>
+                    <p data-i18n="projectWebDescription">
+                        Sitio web para presentar mis intereses, proyectos,
+                        aprendizaje y certificaciones.
+                    </p>
 
-    <!-- CERTIFICACIONES -->
-    <section class="seccion certificaciones" id="certificaciones">
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JAVASCRIPT</span>
+                    </div>
+                </article>
 
-      <div class="seccion-cabecera revelar">
-        <span class="numero-seccion">05 / CERTIFICACIONES</span>
-        <span class="seccion-mini">CONOCIMIENTO ADQUIRIDO</span>
-      </div>
+            </div>
+        </section>
 
-      <div class="certificaciones-intro revelar">
-        <h2>APRENDER<br><span class="texto-amarillo">SIEMPRE.</span></h2>
-        <div class="certificado-contador">
-          <strong id="contadorCertificados">00</strong>
-          <span>CERTIFICACIONES<br>OBTENIDAS</span>
-        </div>
-      </div>
+        <!-- HABILIDADES -->
+        <section class="skills section-padding">
+            <div class="section-heading reveal">
+                <span class="section-number">04 — <span data-i18n="skillsNumber">HABILIDADES</span></span>
+                <h2 data-i18n="skillsTitle">HERRAMIENTAS<br>Y CONOCIMIENTOS.</h2>
+            </div>
 
-      <div class="lista-certificaciones">
+            <div class="skills-grid reveal">
+                <div class="skill-group">
+                    <h3 data-i18n="skillCreative">CREATIVIDAD</h3>
+                    <span data-i18n="skill1">Composición musical</span>
+                    <span data-i18n="skill2">Producción musical</span>
+                    <span data-i18n="skill3">Exploración sonora</span>
+                    <span data-i18n="skill4">Creatividad audiovisual</span>
+                </div>
 
-        <div class="certificado revelar">
-          <span>01</span>
-          <p>Microsoft Office Specialist: Word Associate</p>
-          <span class="certificado-tipo">MICROSOFT</span>
-        </div>
+                <div class="skill-group">
+                    <h3 data-i18n="skillTechnical">TÉCNICAS</h3>
+                    <span>HTML / CSS</span>
+                    <span>JavaScript</span>
+                    <span>Git / GitHub</span>
+                    <span>Ofimática</span>
+                </div>
 
-        <div class="certificado revelar">
-          <span>02</span>
-          <p>Microsoft Office Specialist: PowerPoint Associate</p>
-          <span class="certificado-tipo">MICROSOFT</span>
-        </div>
+                <div class="skill-group">
+                    <h3 data-i18n="skillTools">HERRAMIENTAS</h3>
+                    <span>FL Studio</span>
+                    <span>Visual Studio Code</span>
+                    <span>GitHub</span>
+                    <span>Vercel</span>
+                </div>
+            </div>
+        </section>
 
-        <div class="certificado revelar">
-          <span>03</span>
-          <p>Microsoft Office Specialist: Excel Associate</p>
-          <span class="certificado-tipo">MICROSOFT</span>
-        </div>
+        <!-- CERTIFICACIONES -->
+        <section class="certifications section-padding" id="certificaciones">
+            <div class="section-heading reveal">
+                <span class="section-number">05 — <span data-i18n="certNumber">CERTIFICACIONES</span></span>
+                <h2 data-i18n="certTitle">APRENDIZAJE<br>COMPROBADO.</h2>
+                <p class="section-description" data-i18n="certDescription">
+                    Certificaciones y conocimientos adquiridos durante mi formación.
+                    Selecciona una tarjeta para ver el documento.
+                </p>
+            </div>
 
-        <div class="certificado revelar">
-          <span>04</span>
-          <p>Microsoft Office Specialist: Associate</p>
-          <span class="certificado-tipo">MICROSOFT</span>
-        </div>
+            <div class="certifications-grid">
 
-        <div class="certificado revelar">
-          <span>05</span>
-          <p>Big Data Certification Associate</p>
-          <span class="certificado-tipo">BIG DATA</span>
-        </div>
+                <article class="certificate-card reveal" id="cert-word">
+                    <a href="certificates/pdf/microsoft-word-associate.pdf" target="_blank" rel="noopener">
+                        <div class="certificate-image">
+                            <img src="certificates/images/microsoft-word-associate.jpg" alt="Certificado Microsoft Word Associate">
+                            <span class="certificate-open" data-i18n="viewCertificate">VER CERTIFICADO ↗</span>
+                        </div>
+                    </a>
+                    <div class="certificate-info">
+                        <span class="certificate-number">01 / MICROSOFT</span>
+                        <h3>Microsoft Office Specialist: Word Associate</h3>
+                        <p>06 FEB 2025 · <span data-i18n="certIssued">CERTIFICACIÓN</span></p>
+                    </div>
+                </article>
 
-        <div class="certificado revelar">
-          <span>06</span>
-          <p>Ciencia de Datos – Nivel Avanzado</p>
-          <span class="certificado-tipo">CIENCIA DE DATOS</span>
-        </div>
+                <article class="certificate-card reveal" id="cert-powerpoint">
+                    <a href="certificates/pdf/microsoft-powerpoint-associate.pdf" target="_blank" rel="noopener">
+                        <div class="certificate-image">
+                            <img src="certificates/images/microsoft-powerpoint-associate.jpg" alt="Certificado Microsoft PowerPoint Associate">
+                            <span class="certificate-open" data-i18n="viewCertificate">VER CERTIFICADO ↗</span>
+                        </div>
+                    </a>
+                    <div class="certificate-info">
+                        <span class="certificate-number">02 / MICROSOFT</span>
+                        <h3>Microsoft Office Specialist: PowerPoint Associate</h3>
+                        <p>03 JUN 2025 · <span data-i18n="certIssued">CERTIFICACIÓN</span></p>
+                    </div>
+                </article>
 
-        <div class="certificado revelar">
-          <span>07</span>
-          <p>Ciencia de Datos – Nivel Intermedio</p>
-          <span class="certificado-tipo">CIENCIA DE DATOS</span>
-        </div>
+                <article class="certificate-card reveal" id="cert-excel">
+                    <a href="certificates/pdf/microsoft-excel-associate.pdf" target="_blank" rel="noopener">
+                        <div class="certificate-image">
+                            <img src="certificates/images/microsoft-excel-associate.jpg" alt="Certificado Microsoft Excel Associate">
+                            <span class="certificate-open" data-i18n="viewCertificate">VER CERTIFICADO ↗</span>
+                        </div>
+                    </a>
+                    <div class="certificate-info">
+                        <span class="certificate-number">03 / MICROSOFT</span>
+                        <h3>Microsoft Office Specialist: Excel Associate</h3>
+                        <p>05 JUN 2025 · <span data-i18n="certIssued">CERTIFICACIÓN</span></p>
+                    </div>
+                </article>
 
-      </div>
-    </section>
+                <article class="certificate-card featured-certificate reveal" id="cert-office">
+                    <a href="certificates/pdf/microsoft-office-specialist-associate.pdf" target="_blank" rel="noopener">
+                        <div class="certificate-image">
+                            <img src="certificates/images/microsoft-office-specialist-associate.jpg" alt="Certificado Microsoft Office Specialist Associate">
+                            <span class="certificate-open" data-i18n="viewCertificate">VER CERTIFICADO ↗</span>
+                        </div>
+                    </a>
+                    <div class="certificate-info">
+                        <span class="certificate-number">04 / MICROSOFT</span>
+                        <h3>Microsoft Office Specialist: Associate</h3>
+                        <p>05 JUN 2025 · <span data-i18n="certIssued">CERTIFICACIÓN</span></p>
+                    </div>
+                </article>
 
-    <!-- CONTACTO -->
-    <section class="seccion contacto" id="contacto">
+                <article class="certificate-card reveal" id="cert-bigdata">
+                    <a href="certificates/pdf/big-data-associate.pdf" target="_blank" rel="noopener">
+                        <div class="certificate-image">
+                            <img src="certificates/images/big-data-associate.jpg" alt="Certificado Big Data Associate">
+                            <span class="certificate-open" data-i18n="viewCertificate">VER CERTIFICADO ↗</span>
+                        </div>
+                    </a>
+                    <div class="certificate-info">
+                        <span class="certificate-number">05 / BIG DATA</span>
+                        <h3>Big Data Certification Associate</h3>
+                        <p data-i18n="certBigData">CERTIFICACIÓN EN BIG DATA</p>
+                    </div>
+                </article>
 
-      <div class="contacto-contenido revelar">
-        <span class="numero-seccion">06 / CONTACTO</span>
+                <article class="certificate-card reveal" id="cert-data-advanced">
+                    <a href="certificates/pdf/data-science-advanced.pdf" target="_blank" rel="noopener">
+                        <div class="certificate-image">
+                            <img src="certificates/images/data-science-advanced.jpg" alt="Certificado Ciencia de Datos Nivel Avanzado">
+                            <span class="certificate-open" data-i18n="viewCertificate">VER CERTIFICADO ↗</span>
+                        </div>
+                    </a>
+                    <div class="certificate-info">
+                        <span class="certificate-number">06 / DATA SCIENCE</span>
+                        <h3 data-i18n="certAdvanced">Ciencia de Datos – Nivel Avanzado</h3>
+                        <p data-i18n="certData">CERTIFICACIÓN EN CIENCIA DE DATOS</p>
+                    </div>
+                </article>
 
-        <h2>
-          HAGAMOS<br>
-          <span class="texto-oscuro">IDEAS REALES.</span>
-        </h2>
+                <article class="certificate-card reveal" id="cert-data-intermediate">
+                    <a href="certificates/pdf/data-science-intermediate.pdf" target="_blank" rel="noopener">
+                        <div class="certificate-image">
+                            <img src="certificates/images/data-science-intermediate.jpg" alt="Certificado Ciencia de Datos Nivel Intermedio">
+                            <span class="certificate-open" data-i18n="viewCertificate">VER CERTIFICADO ↗</span>
+                        </div>
+                    </a>
+                    <div class="certificate-info">
+                        <span class="certificate-number">07 / DATA SCIENCE</span>
+                        <h3 data-i18n="certIntermediate">Ciencia de Datos – Nivel Intermedio</h3>
+                        <p data-i18n="certData">CERTIFICACIÓN EN CIENCIA DE DATOS</p>
+                    </div>
+                </article>
 
-        <p>
-          Para proyectos creativos, colaboraciones
-          o simplemente conectar.
-        </p>
+            </div>
+        </section>
 
-        <div class="contacto-acciones">
-          <a href="mailto:tu-correo@example.com" class="boton-contacto" id="correoLink">
-            ESCRÍBEME <span>↗</span>
-          </a>
+        <!-- CONTACTO -->
+        <section class="contact section-padding" id="contacto">
+            <div class="contact-box reveal">
+                <span class="section-number" data-i18n="contactEyebrow">¿TIENES UNA IDEA?</span>
+                <h2 data-i18n="contactTitle">HAGAMOS IDEAS<br>REALES<span>.</span></h2>
+                <p data-i18n="contactDescription">
+                    Para proyectos creativos, colaboraciones o simplemente conectar.
+                </p>
 
-          <button class="boton-copiar" id="copiarCorreo" type="button">
-            COPIAR CORREO
-          </button>
-        </div>
+                <a href="mailto:tu-correo@example.com" class="contact-btn">
+                    <span data-i18n="contactButton">ESCRÍBEME</span>
+                    <span>↗</span>
+                </a>
+            </div>
 
-        <span class="mensaje-copiado" id="mensajeCopiado" aria-live="polite"></span>
-      </div>
+            <div class="social-links reveal">
+                <a href="https://github.com/raytitos7vn" target="_blank" rel="noopener">GITHUB ↗</a>
+                <a href="mailto:tu-correo@example.com">EMAIL ↗</a>
+            </div>
+        </section>
 
-      <div class="contacto-decoracion">
-        <span>CREATIVIDAD</span>
-        <span>∞</span>
-        <span>EN MOVIMIENTO</span>
-      </div>
+    </main>
 
-    </section>
+    <footer class="footer">
+        <span>RYAN TAVÁREZ © <span id="year"></span></span>
+        <span data-i18n="footerMade">HECHO EN SANTO DOMINGO, RD</span>
+        <a href="#inicio" data-i18n="backTop">VOLVER ARRIBA ↑</a>
+    </footer>
 
-  </main>
+    <button id="backToTop" class="back-to-top" aria-label="Volver arriba">↑</button>
 
-  <footer class="pie-pagina">
-    <a href="#inicio" class="volver-arriba">VOLVER ARRIBA ↑</a>
-
-    <div class="pie-centro">
-      <span>RYAN TAVÁREZ</span>
-      <span>HECHO EN SANTO DOMINGO, RD</span>
-    </div>
-
-    <span class="pie-anio">© <span id="anio"></span></span>
-  </footer>
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

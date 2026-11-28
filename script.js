@@ -1,192 +1,314 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+// AÑO AUTOMÁTICO
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  // Año automático en el pie de página
-  const anio = document.getElementById("anio");
 
-  if (anio) {
-    anio.textContent = new Date().getFullYear();
-  }
+// TRADUCCIONES
+const translations = {
+    es: {
+        navAbout: "Sobre mí",
+        navCreative: "Creatividad",
+        navProjects: "Proyectos",
+        navCertificates: "Certificaciones",
+        navContact: "Contacto",
 
-  // Menú adaptable para celulares
-  const menuToggle = document.getElementById("menuToggle");
-  const navegacion = document.getElementById("navegacion");
-  const enlacesMenu = navegacion.querySelectorAll("a");
+        heroEyebrow: "MULTIMEDIA / MÚSICA / TECNOLOGÍA",
+        heroLine1: "EL SONIDO",
+        heroLine2: "SE UNE",
+        heroLine3: "A LO VISUAL.",
+        heroDescription: "Soy Ryan, estudiante bilingüe de República Dominicana. Exploro la conexión entre la música, la multimedia y la creatividad digital.",
+        heroButton: "EXPLORAR MI TRABAJO",
+        heroMore: "CONOCER MÁS ↓",
+        visualLabel: "EXPERIMENTO AUDIOVISUAL / 001",
 
-  function cerrarMenu() {
-    menuToggle.classList.remove("abierto");
-    navegacion.classList.remove("abierto");
-    document.body.classList.remove("menu-abierto");
+        aboutNumber: "SOBRE MÍ",
+        aboutTitle: "UNA MENTE CREATIVA<br>EN DESARROLLO.",
+        aboutLead: "Me interesa crear, experimentar y aprender cosas que conecten la tecnología con las ideas.",
+        aboutParagraph: "Actualmente curso 6to de secundaria y mi objetivo es estudiar Multimedia en el ITLA. Me interesa explorar la producción audiovisual, el diseño digital, la composición musical y las tecnologías creativas.",
+        aboutParagraph2: "Para mí, la música y lo visual son dos formas diferentes de comunicar una misma sensación.",
+        detailEducation: "EDUCACIÓN",
+        detailEducationValue: "6to de secundaria",
+        detailGoal: "OBJETIVO",
+        detailLocation: "UBICACIÓN",
+        detailLanguages: "IDIOMAS",
+        detailLanguagesValue: "Español / Inglés",
 
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Abrir menú");
-  }
+        creativeNumber: "ÁREAS DE INTERÉS",
+        creativeTitle: "LO QUE ME<br>MUEVE.",
+        musicTitle: "MÚSICA",
+        musicDescription: "Composición, producción, exploración sonora e ideas musicales.",
+        multimediaTitle: "MULTIMEDIA",
+        multimediaDescription: "Creación audiovisual, contenido digital y narrativa visual.",
+        technologyTitle: "TECNOLOGÍA",
+        technologyDescription: "Desarrollo web y herramientas digitales para materializar ideas.",
 
-  menuToggle.addEventListener("click", () => {
-    const estaAbierto = navegacion.classList.toggle("abierto");
+        projectsNumber: "PROYECTOS",
+        projectsTitle: "IDEAS EN<br>MOVIMIENTO.",
+        filterAll: "TODOS",
+        filterMusic: "MÚSICA",
+        filterWeb: "WEB",
+        projectMusicType: "PROYECTO MUSICAL",
+        projectMusicDescription: "Proyecto personal enfocado en composición, producción y experimentación sonora.",
+        tagComposition: "COMPOSICIÓN",
+        tagProduction: "PRODUCCIÓN",
+        projectWebType: "DESARROLLO WEB",
+        projectWebTitle: "Portafolio personal",
+        projectWebDescription: "Sitio web para presentar mis intereses, proyectos, aprendizaje y certificaciones.",
 
-    menuToggle.classList.toggle("abierto", estaAbierto);
-    document.body.classList.toggle("menu-abierto", estaAbierto);
+        skillsNumber: "HABILIDADES",
+        skillsTitle: "HERRAMIENTAS<br>Y CONOCIMIENTOS.",
+        skillCreative: "CREATIVIDAD",
+        skillTechnical: "TÉCNICAS",
+        skillTools: "HERRAMIENTAS",
+        skill1: "Composición musical",
+        skill2: "Producción musical",
+        skill3: "Exploración sonora",
+        skill4: "Creatividad audiovisual",
 
-    menuToggle.setAttribute("aria-expanded", estaAbierto);
-    menuToggle.setAttribute(
-      "aria-label",
-      estaAbierto ? "Cerrar menú" : "Abrir menú"
-    );
-  });
+        certNumber: "CERTIFICACIONES",
+        certTitle: "APRENDIZAJE<br>COMPROBADO.",
+        certDescription: "Certificaciones y conocimientos adquiridos durante mi formación. Selecciona una tarjeta para ver el documento.",
+        viewCertificate: "VER CERTIFICADO ↗",
+        certIssued: "CERTIFICACIÓN",
+        certBigData: "CERTIFICACIÓN EN BIG DATA",
+        certAdvanced: "Ciencia de Datos – Nivel Avanzado",
+        certIntermediate: "Ciencia de Datos – Nivel Intermedio",
+        certData: "CERTIFICACIÓN EN CIENCIA DE DATOS",
 
-  enlacesMenu.forEach((enlace) => {
-    enlace.addEventListener("click", cerrarMenu);
-  });
+        contactEyebrow: "¿TIENES UNA IDEA?",
+        contactTitle: "HAGAMOS IDEAS<br>REALES",
+        contactDescription: "Para proyectos creativos, colaboraciones o simplemente conectar.",
+        contactButton: "ESCRÍBEME",
 
-  // Animaciones al entrar en pantalla
-  const elementosRevelar = document.querySelectorAll(".revelar");
-
-  const observadorRevelar = new IntersectionObserver(
-    (entradas, observador) => {
-      entradas.forEach((entrada) => {
-        if (entrada.isIntersecting) {
-          entrada.target.classList.add("visible");
-          observador.unobserve(entrada.target);
-        }
-      });
+        footerMade: "HECHO EN SANTO DOMINGO, RD",
+        backTop: "VOLVER ARRIBA ↑"
     },
-    {
-      threshold: 0.12
+
+    en: {
+        navAbout: "About me",
+        navCreative: "Creativity",
+        navProjects: "Projects",
+        navCertificates: "Certificates",
+        navContact: "Contact",
+
+        heroEyebrow: "MULTIMEDIA / MUSIC / TECHNOLOGY",
+        heroLine1: "SOUND",
+        heroLine2: "MEETS",
+        heroLine3: "VISUALS.",
+        heroDescription: "I'm Ryan, a bilingual student from the Dominican Republic. I explore the connection between music, multimedia and digital creativity.",
+        heroButton: "EXPLORE MY WORK",
+        heroMore: "LEARN MORE ↓",
+        visualLabel: "AUDIOVISUAL EXPERIMENT / 001",
+
+        aboutNumber: "ABOUT ME",
+        aboutTitle: "A CREATIVE MIND<br>IN PROGRESS.",
+        aboutLead: "I'm interested in creating, experimenting and learning things that connect technology with ideas.",
+        aboutParagraph: "I'm currently in my final year of high school, and my goal is to study Multimedia at ITLA. I'm interested in audiovisual production, digital design, music composition and creative technologies.",
+        aboutParagraph2: "To me, music and visuals are two different ways of communicating the same feeling.",
+        detailEducation: "EDUCATION",
+        detailEducationValue: "Final year of high school",
+        detailGoal: "GOAL",
+        detailLocation: "LOCATION",
+        detailLanguages: "LANGUAGES",
+        detailLanguagesValue: "Spanish / English",
+
+        creativeNumber: "AREAS OF INTEREST",
+        creativeTitle: "WHAT<br>MOVES ME.",
+        musicTitle: "MUSIC",
+        musicDescription: "Composition, production, sound exploration and musical ideas.",
+        multimediaTitle: "MULTIMEDIA",
+        multimediaDescription: "Audiovisual creation, digital content and visual storytelling.",
+        technologyTitle: "TECHNOLOGY",
+        technologyDescription: "Web development and digital tools to bring ideas to life.",
+
+        projectsNumber: "PROJECTS",
+        projectsTitle: "IDEAS IN<br>MOTION.",
+        filterAll: "ALL",
+        filterMusic: "MUSIC",
+        filterWeb: "WEB",
+        projectMusicType: "MUSIC PROJECT",
+        projectMusicDescription: "A personal project focused on composition, production and sound experimentation.",
+        tagComposition: "COMPOSITION",
+        tagProduction: "PRODUCTION",
+        projectWebType: "WEB DEVELOPMENT",
+        projectWebTitle: "Personal portfolio",
+        projectWebDescription: "A website to showcase my interests, projects, learning journey and certifications.",
+
+        skillsNumber: "SKILLS",
+        skillsTitle: "TOOLS<br>AND KNOWLEDGE.",
+        skillCreative: "CREATIVITY",
+        skillTechnical: "TECHNICAL",
+        skillTools: "TOOLS",
+        skill1: "Music composition",
+        skill2: "Music production",
+        skill3: "Sound exploration",
+        skill4: "Audiovisual creativity",
+
+        certNumber: "CERTIFICATIONS",
+        certTitle: "PROVEN<br>LEARNING.",
+        certDescription: "Certifications and knowledge gained throughout my education. Select a card to view the document.",
+        viewCertificate: "VIEW CERTIFICATE ↗",
+        certIssued: "CERTIFICATION",
+        certBigData: "BIG DATA CERTIFICATION",
+        certAdvanced: "Data Science – Advanced Level",
+        certIntermediate: "Data Science – Intermediate Level",
+        certData: "DATA SCIENCE CERTIFICATION",
+
+        contactEyebrow: "HAVE AN IDEA?",
+        contactTitle: "LET'S MAKE<br>IDEAS REAL",
+        contactDescription: "For creative projects, collaborations or simply connecting.",
+        contactButton: "CONTACT ME",
+
+        footerMade: "MADE IN SANTO DOMINGO, DR",
+        backTop: "BACK TO TOP ↑"
     }
-  );
+};
 
-  elementosRevelar.forEach((elemento, indice) => {
-    elemento.style.transitionDelay = `${(indice % 4) * 80}ms`;
-    observadorRevelar.observe(elemento);
-  });
 
-  // Barra de progreso de desplazamiento
-  const barraProgreso = document.getElementById("barraProgreso");
+// CAMBIAR IDIOMA
+const languageBtn = document.getElementById("languageBtn");
+let currentLanguage = localStorage.getItem("portfolioLanguage") || "es";
 
-  function actualizarProgreso() {
-    const alturaTotal =
-      document.documentElement.scrollHeight - window.innerHeight;
+function changeLanguage(language) {
+    currentLanguage = language;
 
-    const progreso =
-      alturaTotal > 0 ? (window.scrollY / alturaTotal) * 100 : 0;
+    document.documentElement.lang = language;
 
-    barraProgreso.style.width = `${progreso}%`;
-  }
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
 
-  window.addEventListener("scroll", actualizarProgreso);
-  actualizarProgreso();
-
-  // Generar barras del visual de audio
-  const ondaAudio = document.getElementById("ondaAudio");
-
-  if (ondaAudio) {
-    const cantidadBarras = 55;
-
-    for (let i = 0; i < cantidadBarras; i++) {
-      const barra = document.createElement("span");
-
-      const altura = 15 + Math.random() * 85;
-      const retraso = Math.random() * -1.5;
-
-      barra.style.setProperty("--altura", `${altura}%`);
-      barra.style.setProperty("--retraso", `${retraso}s`);
-
-      ondaAudio.appendChild(barra);
-    }
-  }
-
-  // Efecto de movimiento suave en tarjetas
-  const tarjetas = document.querySelectorAll("[data-tilt]");
-  const movimientoReducido = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  if (!movimientoReducido && window.matchMedia("(hover: hover)").matches) {
-    tarjetas.forEach((tarjeta) => {
-      tarjeta.addEventListener("mousemove", (evento) => {
-        const rectangulo = tarjeta.getBoundingClientRect();
-
-        const x = evento.clientX - rectangulo.left;
-        const y = evento.clientY - rectangulo.top;
-
-        const centroX = rectangulo.width / 2;
-        const centroY = rectangulo.height / 2;
-
-        const rotacionY = ((x - centroX) / centroX) * 4;
-        const rotacionX = ((centroY - y) / centroY) * 4;
-
-        tarjeta.style.transform =
-          `perspective(900px) rotateX(${rotacionX}deg) rotateY(${rotacionY}deg)`;
-      });
-
-      tarjeta.addEventListener("mouseleave", () => {
-        tarjeta.style.transform =
-          "perspective(900px) rotateX(0deg) rotateY(0deg)";
-      });
+        if (translations[language][key]) {
+            element.innerHTML = translations[language][key];
+        }
     });
-  }
 
-  // Contador de certificaciones
-  const contadorCertificados = document.getElementById("contadorCertificados");
-  const listaCertificados = document.querySelectorAll(".certificado");
-  const totalCertificados = listaCertificados.length;
+    languageBtn.textContent = language === "es" ? "EN" : "ES";
 
-  if (contadorCertificados) {
-    contadorCertificados.textContent =
-      String(totalCertificados).padStart(2, "0");
-  }
+    localStorage.setItem("portfolioLanguage", language);
+}
 
-  // Copiar correo al portapapeles
-  const botonCopiar = document.getElementById("copiarCorreo");
-  const mensajeCopiado = document.getElementById("mensajeCopiado");
+languageBtn.addEventListener("click", () => {
+    changeLanguage(currentLanguage === "es" ? "en" : "es");
+});
 
-  const correo = "tu-correo@example.com";
+changeLanguage(currentLanguage);
 
-  botonCopiar.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(correo);
 
-      mensajeCopiado.textContent = "CORREO COPIADO AL PORTAPAPELES";
+// MENÚ PARA MÓVILES
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-      botonCopiar.textContent = "¡COPIADO!";
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+});
 
-      setTimeout(() => {
-        mensajeCopiado.textContent = "";
-        botonCopiar.textContent = "COPIAR CORREO";
-      }, 2500);
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+    });
+});
 
-    } catch (error) {
-      mensajeCopiado.textContent =
-        "No se pudo copiar. Selecciona el correo manualmente.";
-    }
-  });
 
-  // Marcar en el menú la sección que se está viendo
-  const secciones = document.querySelectorAll("main section[id]");
-  const enlacesSeccion = document.querySelectorAll(".navegacion a");
+// ANIMACIONES AL DESPLAZARSE
+const revealElements = document.querySelectorAll(".reveal");
 
-  const observadorSecciones = new IntersectionObserver(
-    (entradas) => {
-      entradas.forEach((entrada) => {
-        if (entrada.isIntersecting) {
-          enlacesSeccion.forEach((enlace) => {
-            enlace.classList.remove("activo");
-
-            if (enlace.getAttribute("href") === `#${entrada.target.id}`) {
-              enlace.classList.add("activo");
-            }
-          });
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
         }
-      });
-    },
-    {
-      rootMargin: "-35% 0px -55% 0px"
-    }
-  );
+    });
+}, {
+    threshold: 0.12
+});
 
-  secciones.forEach((seccion) => {
-    observadorSecciones.observe(seccion);
-  });
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
 
+
+// FILTROS DE PROYECTOS
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        projectCards.forEach(card => {
+            const category = card.dataset.category;
+
+            if (filter === "all" || category === filter) {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+        });
+    });
+});
+
+
+// NAVEGACIÓN ACTIVA SEGÚN LA SECCIÓN
+const sections = document.querySelectorAll("main section[id]");
+const navItems = document.querySelectorAll(".nav-links a");
+
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            navItems.forEach(link => {
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === `#${entry.target.id}`
+                );
+            });
+        }
+    });
+}, {
+    rootMargin: "-35% 0px -55% 0px"
+});
+
+sections.forEach(section => sectionObserver.observe(section));
+
+
+// BOTÓN VOLVER ARRIBA
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+    backToTop.classList.toggle("show", window.scrollY > 500);
+});
+
+backToTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+
+// EFECTO DE MOVIMIENTO SUAVE EN TARJETAS
+const tiltCards = document.querySelectorAll("[data-tilt]");
+
+tiltCards.forEach(card => {
+    card.addEventListener("mousemove", event => {
+        if (window.innerWidth < 900) return;
+
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const rotateX = ((y / rect.height) - 0.5) * -5;
+        const rotateY = ((x / rect.width) - 0.5) * 5;
+
+        card.style.transform =
+            `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+    });
 });
