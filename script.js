@@ -316,6 +316,7 @@ tiltCards.forEach(card => {
 });
 
 
+
 // REPRODUCTOR Y VISUALIZADOR DE AUDIO EN TIEMPO REAL
 (() => {
     const audio = document.getElementById("portfolioAudio");
@@ -334,11 +335,12 @@ tiltCards.forEach(card => {
     if (!audio || !canvas || !playButton) return;
 
     const ctx = canvas.getContext("2d");
-    let audioContext;
-    let analyser;
-    let source;
-    let frequencyData;
-    let animationFrame;
+
+    let audioContext = null;
+    let analyser = null;
+    let source = null;
+    let frequencyData = null;
+    let animationFrame = null;
     let isSeeking = false;
 
     const formatTime = seconds => {
@@ -351,55 +353,72 @@ tiltCards.forEach(card => {
     function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
         canvas.width = Math.max(1, Math.floor(rect.width * dpr));
         canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function setupAudio() {
-        if (audioContext) return;
+    async function setupAudio() {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
 
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) {
-            liveStatus.textContent = "AUDIO NOT SUPPORTED";
-            return;
+            throw new Error("AudioContext no compatible");
         }
 
-        audioContext = new AudioContextClass();
-        analyser = audioContext.createAnalyser();
-        analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = 0.82;
-        frequencyData = new Uint8Array(analyser.frequencyBinCount);
+        if (!audioContext) {
+            audioContext = new AudioContextClass();
 
-        source = audioContext.createMediaElementSource(audio);
-        source.connect(analyser);
-        analyser.connect(audioContext.destination);
+            analyser = audioContext.createAnalyser();
+            analyser.fftSize = 256;
+            analyser.smoothingTimeConstant = 0.82;
+
+            frequencyData = new Uint8Array(analyser.frequencyBinCount);
+
+            source = audioContext.createMediaElementSource(audio);
+
+            source.connect(analyser);
+            analyser.connect(audioContext.destination);
+        }
+
+        if (audioContext.state !== "running") {
+            await audioContext.resume();
+        }
     }
 
     function drawVisualizer() {
         animationFrame = requestAnimationFrame(drawVisualizer);
+
         if (!analyser || !frequencyData) return;
 
         analyser.getByteFrequencyData(frequencyData);
 
         const width = canvas.clientWidth;
         const height = canvas.clientHeight;
+
         ctx.clearRect(0, 0, width, height);
 
         const centerX = width / 2;
         const centerY = height / 2 - 4;
         const radius = Math.min(width * 0.19, height * 0.31);
+
         const bars = 72;
         const step = Math.max(1, Math.floor(frequencyData.length / bars));
 
         let bass = 0;
-        for (let i = 0; i < 12; i++) bass += frequencyData[i];
-        bass = bass / (12 * 255);
 
-        // Barras radiales que responden a las frecuencias del beat
+        for (let i = 0; i < 12; i++) {
+            bass += frequencyData[i];
+        }
+
+        bass /= (12 * 255);
+
         for (let i = 0; i < bars; i++) {
             const value = frequencyData[i * step] / 255;
             const angle = (i / bars) * Math.PI * 2 - Math.PI / 2;
+
             const innerRadius = radius + 55;
             const outerRadius = innerRadius + 8 + value * 48;
 
@@ -411,17 +430,23 @@ tiltCards.forEach(card => {
             ctx.beginPath();
             ctx.moveTo(x1, y1);
             ctx.lineTo(x2, y2);
-            ctx.strokeStyle = `rgba(245, 239, 0, ${0.28 + value * 0.72})`;
+
+            ctx.strokeStyle =
+                `rgba(245, 239, 0, ${0.28 + value * 0.72})`;
+
             ctx.lineWidth = i % 3 === 0 ? 2.5 : 1.5;
             ctx.lineCap = "round";
             ctx.stroke();
         }
 
         const pulse = 1 + bass * 0.22;
+
         circle.style.transform = `scale(${pulse})`;
         circleInner.style.transform = `scale(${1 + bass * 0.42})`;
         circleInner.style.opacity = `${0.48 + bass * 0.5}`;
-        circleInner.style.boxShadow = `0 0 ${35 + bass * 75}px rgba(245,239,0,${0.2 + bass * 0.35})`;
+
+        circleInner.style.boxShadow =
+            `0 0 ${35 + bass * 75}px rgba(245,239,0,${0.2 + bass * 0.35})`;
     }
 
     function startVisualizer() {
@@ -432,7 +457,9 @@ tiltCards.forEach(card => {
 
     function stopVisualizer() {
         cancelAnimationFrame(animationFrame);
-        if (ctx) ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+
+        ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+
         circle.style.transform = "";
         circleInner.style.transform = "";
         circleInner.style.opacity = "";
@@ -441,18 +468,14 @@ tiltCards.forEach(card => {
 
     playButton.addEventListener("click", async () => {
         try {
-            setupAudio();
-            if (audioContext && audioContext.state === "suspended") {
-                await audioContext.resume();
-            }
-
             if (audio.paused) {
+                await setupAudio();
                 await audio.play();
             } else {
                 audio.pause();
             }
         } catch (error) {
-            console.error("No se pudo reproducir el audio:", error);
+            console.error("Error del reproductor:", error);
             liveStatus.textContent = "AUDIO ERROR";
         }
     });
@@ -460,16 +483,20 @@ tiltCards.forEach(card => {
     audio.addEventListener("play", () => {
         playButton.textContent = "Ⅱ";
         playButton.setAttribute("aria-label", "Pausar beat");
+
         visual.classList.add("is-playing");
         liveStatus.textContent = "● LIVE";
+
         startVisualizer();
     });
 
     audio.addEventListener("pause", () => {
         playButton.textContent = "▶";
         playButton.setAttribute("aria-label", "Reproducir beat");
+
         visual.classList.remove("is-playing");
         liveStatus.textContent = "● PAUSED";
+
         stopVisualizer();
     });
 
@@ -488,30 +515,49 @@ tiltCards.forEach(card => {
         if (!isSeeking && Number.isFinite(audio.duration) && audio.duration > 0) {
             seekBar.value = (audio.currentTime / audio.duration) * 100;
         }
+
         currentTimeLabel.textContent = formatTime(audio.currentTime);
-        visualClock.textContent = `${formatTime(audio.currentTime)} — ${formatTime(audio.duration)}`;
+
+        visualClock.textContent =
+            `${formatTime(audio.currentTime)} — ${formatTime(audio.duration)}`;
     });
 
     seekBar.addEventListener("input", () => {
         isSeeking = true;
+
         if (Number.isFinite(audio.duration)) {
-            currentTimeLabel.textContent = formatTime((Number(seekBar.value) / 100) * audio.duration);
+            currentTimeLabel.textContent = formatTime(
+                (Number(seekBar.value) / 100) * audio.duration
+            );
         }
     });
 
     seekBar.addEventListener("change", () => {
         if (Number.isFinite(audio.duration)) {
-            audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
+            audio.currentTime =
+                (Number(seekBar.value) / 100) * audio.duration;
         }
+
         isSeeking = false;
     });
 
     muteButton.addEventListener("click", () => {
         audio.muted = !audio.muted;
+
         muteButton.textContent = audio.muted ? "MUTED" : "VOL";
-        muteButton.setAttribute("aria-label", audio.muted ? "Activar sonido" : "Silenciar audio");
+
+        muteButton.setAttribute(
+            "aria-label",
+            audio.muted ? "Activar sonido" : "Silenciar audio"
+        );
+    });
+
+    audio.addEventListener("error", () => {
+        console.error("Error cargando el MP3:", audio.error);
+        liveStatus.textContent = "FILE ERROR";
     });
 
     window.addEventListener("resize", resizeCanvas);
+
     resizeCanvas();
 })();
